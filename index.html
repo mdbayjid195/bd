@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিশেষ অফার ও পুরষ্কার!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        .card {
+            background: #ffffff;
+            max-width: 450px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            overflow: hidden;
+            text-align: center;
+            padding: 25px 20px;
+            border-top: 6px solid #e11d48;
+        }
+        .badge {
+            background: #ffe4e6;
+            color: #e11d48;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        h1 {
+            color: #1e293b;
+            font-size: 22px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        p.description {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        .timer-container {
+            background-color: #fff7ed;
+            border: 1px dashed #f97316;
+            color: #c2410c;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .offer-img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+        .cta-btn {
+            display: block;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            border: none;
+        }
+        .cta-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            transform: translateY(-2px);
+        }
+        .note {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="badge">🇧🇩 বাংলাদেশীদের জন্য বিশেষ সুযোগ</span>
+        <h1>আপনার অফারটি পেতে নিচের বাটনে ক্লিক করুন!</h1>
+        <p class="description">নিচের নির্দেশাবলী অনুসরণ করে সহজ কয়েকটি ধাপ সম্পন্ন করুন এবং আপনার পুরষ্কার বুঝে নিন।</p>
+        
+        <div class="timer-container">
+            অফারের সময় বাকি আছে: <span id="timer">05:00</span> মিনিট!
+        </div>
+
+        <!-- অফার সম্পর্কিত ছবি -->
+        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=500&q=80" alt="Special Offer" class="offer-img">
+
+        <!-- আপনার CPAGrip অফার লিঙ্ক যুক্ত করা হয়েছে -->
+        <a href="https://singingfiles.com/show.php?l=0&u=2544243&id=54746" class="cta-btn" id="claimButton">
+            এখনই অফারটি গ্রহণ করুন ➔
+        </a>
+
+        <p class="note">*শুধুমাত্র বাংলাদেশী ব্যবহারকারীদের জন্য প্রযোজ্য।</p>
+    </div>
+
+    <script>
+        // ১. কাউন্টডাউন টাইমার
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = duration;
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            const fiveMinutes = 60 * 5,
+                display = document.querySelector('#timer');
+            startTimer(fiveMinutes, display);
+        };
+
+        // ২. URL থেকে ref ট্র্যাকিং হ্যান্ডলার (SubID dynamic connector)
+        const urlParams = new URLSearchParams(window.location.search);
+        const ref = urlParams.get('ref');
+
+        if (ref) {
+            const claimButton = document.getElementById('claimButton');
+            if (claimButton) {
+                let currentHref = claimButton.getAttribute('href');
+                let separator = currentHref.includes('?') ? '&' : '?';
+                claimButton.setAttribute('href', currentHref + separator + 'tracking_id=' + ref);
+            }
+        }
+    </script>
+
+</body>
+</html>
